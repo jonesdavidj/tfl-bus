@@ -16,6 +16,8 @@ Select a bus row to see the TfL stop predictions up to your boarding stop.
 The first prediction gives an idea of where the bus is on its approach.
 TfL may omit stops and does not provide an exact vehicle position in this view.
 
+<img width="756" height="619" alt="tfl-bus" src="https://github.com/user-attachments/assets/1ef4926d-b3e5-4556-b180-ca15f2703518" />
+
 ## Run Bus with Docker
 
 You need Docker and access to a prebuilt Bus image. You can run the image on
