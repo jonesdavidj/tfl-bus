@@ -1,0 +1,17 @@
+services:
+  app:
+    image: ${IMAGE_NAME:-docker.io/${DOCKERHUB_IMAGE:-your-dockerhub-account/bus}:latest}
+    environment:
+      TFL_APP_KEY: ${TFL_APP_KEY:-}
+      BUS_DIRECTION_CENTRE_NAME: ${BUS_DIRECTION_CENTRE_NAME:-}
+      BUS_DIRECTION_CENTRE_COORDINATES: ${BUS_DIRECTION_CENTRE_COORDINATES:-}
+    networks:
+      ingress:
+        aliases:
+          - ${BUS_NETWORK_ALIAS:-bus}
+    restart: unless-stopped
+
+networks:
+  ingress:
+    name: ${BUS_INGRESS_NETWORK:-example_bus_ingress}
+    external: true

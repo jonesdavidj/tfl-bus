@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: ${IMAGE_NAME:-bus:local}
+    environment:
+      TFL_APP_KEY: ${TFL_APP_KEY:-}
+      BUS_DIRECTION_CENTRE_NAME: ${BUS_DIRECTION_CENTRE_NAME:-}
+      BUS_DIRECTION_CENTRE_COORDINATES: ${BUS_DIRECTION_CENTRE_COORDINATES:-}
+      APP_ENV: ${APP_ENV:-development}
+      APP_PORT: ${APP_PORT:-8080}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    restart: unless-stopped

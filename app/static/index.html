@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0907">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bus">
+  <title>Bus Departures</title>
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icons/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/board.css">
+  <script src="/board.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="brand">BUS DEPARTURES</span>
+      <div class="controls">
+        <time id="clock" aria-label="London time"></time>
+        <button id="settings" type="button" aria-label="Settings" title="Settings">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Departure board" id="tabs"></nav>
+    <section class="panel" aria-labelledby="title">
+      <div class="board-header">
+        <div>
+          <h1 id="title">Route K3</h1>
+          <p id="source" class="muted">Choose a location to find your stop.</p>
+        </div>
+        <div class="controls">
+          <button id="locate" type="button">Use my location</button>
+          <button id="use-home" type="button" hidden>Use home</button>
+        </div>
+      </div>
+      <div class="choices" id="choices" hidden>
+        <label for="choice" id="choice-label">Direction</label>
+        <select id="choice"></select>
+      </div>
+      <div class="stop" id="stop" hidden>
+        <div>
+          <h2 id="stop-name"></h2>
+          <p class="muted" id="stop-distance"></p>
+        </div>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <p id="status" role="status">Use your location or save home in settings.</p>
+      <div id="departures" hidden>
+        <div class="columns" aria-hidden="true"><span>Bus</span><span>Destination</span><span>Due</span></div>
+        <ul id="rows" aria-label="Upcoming buses"></ul>
+      </div>
+    </section>
+    <footer>Powered by TfL Open Data</footer>
+  </main>
+  <dialog id="home-dialog" aria-labelledby="settings-title">
+    <div class="settings-header">
+      <h2 id="settings-title">Settings</h2>
+      <button id="close-settings" type="button">Done</button>
+    </div>
+    <form id="route-form">
+      <h3>Bus routes</h3>
+      <ul id="saved-routes" aria-label="Saved routes"></ul>
+      <label for="startup-route">Open on startup</label>
+      <select id="startup-route"></select>
+      <label for="route-query">Route number or destination</label>
+      <div class="controls">
+        <input id="route-query" type="search" maxlength="80" placeholder="N281 or a destination" required>
+        <button id="search-routes" type="submit">Search</button>
+      </div>
+      <p id="route-status" role="status" hidden></p>
+      <ul id="route-results" aria-label="Route search results"></ul>
+    </form>
+    <form id="home-form">
+      <h3>Home location</h3>
+      <label for="home-method">Set home using</label>
+      <select id="home-method">
+        <option value="coordinates">Coordinates (more accurate)</option>
+        <option value="postcode">UK postcode (approximate)</option>
+      </select>
+      <fieldset id="coordinate-fields">
+        <label for="latitude">Latitude</label>
+        <input id="latitude" type="number" step="any" min="-90" max="90" inputmode="decimal" required>
+        <label for="longitude">Longitude</label>
+        <input id="longitude" type="number" step="any" min="-180" max="180" inputmode="decimal" required>
+        <button id="copy-location" type="button">Use current coordinates</button>
+      </fieldset>
+      <fieldset id="postcode-fields" hidden disabled>
+        <label for="postcode">UK postcode</label>
+        <input id="postcode" type="text" autocomplete="postal-code" maxlength="12"
+               autocapitalize="characters" required>
+        <p class="muted">Postcodes.io provides the approximate location for your postcode.</p>
+      </fieldset>
+      <p id="home-status" role="status" hidden></p>
+      <div class="controls dialog-actions">
+        <button id="clear-home" type="button" hidden>Remove home</button>
+        <button id="save-home" class="primary" type="submit">Save home</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
