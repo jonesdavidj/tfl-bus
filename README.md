@@ -30,8 +30,8 @@ Docker Hub asks you to sign in, run `docker login` with an account that has
 access to the image.
 
 ```sh
-docker pull your-dockerhub-account/tfl-bus:latest
-docker run -d --name tfl-bus --restart unless-stopped -p 8080:8080 your-dockerhub-account/tfl-bus:latest
+docker pull jonesdavidj/tfl-bus:latest
+docker run -d --name tfl-bus --restart unless-stopped -p 8080:8080 jonesdavidj/tfl-bus:latest
 ```
 
 ### Use Portainer instead
@@ -41,7 +41,7 @@ Create a stack using the web editor and paste this Compose file.
 ```yaml
 services:
   bus:
-    image: your-dockerhub-account/tfl-bus:latest
+    image: jonesdavidj/tfl-bus:latest
     restart: unless-stopped
     ports:
       - "8080:8080"
